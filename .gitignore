@@ -1,0 +1,29 @@
+# build output
+/build/work/
+/build/out/
+*.iso
+*.img
+/chroot/
+/binary/
+/cache/
+.build/
+# live-build state
+/config/binary
+/config/bootstrap
+/config/chroot
+/config/common
+/config/source
+# never commit data or secrets
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+.env
+*.env
+secrets*
+*.key
+*.pem
+tokens*
+__pycache__/
+*.pyc
+venv/

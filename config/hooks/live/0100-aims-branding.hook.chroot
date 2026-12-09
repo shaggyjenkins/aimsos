@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+# Apply the AIMS-OS identity. Debian tooling keys off ID_LIKE=debian.
+if [ -f /etc/os-release.aims ]; then
+  cat /etc/os-release.aims > /usr/lib/os-release
+  rm -f /etc/os-release.aims
+fi
+echo "AIMS-OS" > /etc/hostname

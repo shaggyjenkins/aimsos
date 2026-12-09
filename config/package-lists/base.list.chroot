@@ -1,0 +1,10 @@
+# Base system
+sudo
+curl
+ca-certificates
+network-manager
+network-manager-gnome
+openssh-client
+git
+less
+nano

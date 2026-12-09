@@ -1,0 +1,6 @@
+# AIMS runtime (v1 wall runs as the first tile host)
+python3
+python3-tk
+python3-venv
+python3-pip
+sqlite3

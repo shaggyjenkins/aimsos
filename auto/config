@@ -1,0 +1,18 @@
+#!/bin/sh
+# live-build configuration for AIMS-OS (live image only; installer comes later).
+set -e
+lb config noauto \
+  --distribution trixie \
+  --architectures amd64 \
+  --archive-areas "main contrib non-free-firmware" \
+  --binary-images iso-hybrid \
+  --bootloaders "syslinux,grub-efi" \
+  --debian-installer none \
+  --iso-application "AIMS-OS" \
+  --iso-publisher "Four Braddahs Media Inc" \
+  --iso-volume "AIMS-OS" \
+  --image-name "aims-os-live" \
+  --apt-indices false \
+  --firmware-chroot true \
+  --bootappend-live "boot=live components quiet splash username=aims hostname=aims-os" \
+  "${@}"

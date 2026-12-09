@@ -1,0 +1,28 @@
+# Example tile manifest. Full contract: docs/tile-contract.md
+id          = "nowplaying"
+name        = "Now playing"
+class       = "glance"
+sensitivity = "public"
+theme_aware = true
+
+[module]
+enabled    = true
+requires   = []
+owns_units = ["aims-securenet"]
+
+[[source]]
+id              = "snap"
+type            = "sqlite"
+view            = "v_wall_listener_snapshots"
+query           = "select ts, listeners, peak, track from {view} order by id desc limit 40"
+every_s         = 5
+stale_after_s   = 180
+offline_after_s = 180
+
+[wall]
+size = [4, 2]
+view = "nowplaying_wall"
+
+[slide]
+view   = "nowplaying_slide"
+hold_s = 10

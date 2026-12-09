@@ -1,0 +1,10 @@
+# Common hardware firmware so one image boots on many machines
+firmware-linux-free
+firmware-misc-nonfree
+firmware-amd-graphics
+firmware-realtek
+firmware-atheros
+firmware-iwlwifi
+firmware-brcm80211
+firmware-intel-sound
+firmware-sof-signed

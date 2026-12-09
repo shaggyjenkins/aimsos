@@ -1,0 +1,14 @@
+# X11 session. Nouveau (open) driver covers older Nvidia (Fermi) and works on AMD/Intel via Mesa.
+xorg
+xserver-xorg-video-nouveau
+xserver-xorg-video-amdgpu
+mesa-utils
+lightdm
+# NeXT-style window manager: placeholder choice, see docs/decisions.md
+wmaker
+xterm
+feh
+fonts-ibm-plex
+# Debian apps for the desktop layer
+firefox-esr
+pcmanfm
