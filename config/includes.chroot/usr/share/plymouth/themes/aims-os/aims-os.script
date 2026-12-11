@@ -1,0 +1,33 @@
+# AIMS-OS boot splash: dark ground, chevron mark, two counter-rotating ring layers.
+Window.SetBackgroundTopColor(0.039, 0.039, 0.043);
+Window.SetBackgroundBottomColor(0.039, 0.039, 0.043);
+
+cw_img  = Image("ring_cw.png");
+ccw_img = Image("ring_ccw.png");
+mark_img = Image("mark.png");
+
+cx = Window.GetWidth() / 2;
+cy = Window.GetHeight() / 2;
+
+# Scale so the ring is about 40% of the screen height.
+size = Window.GetHeight() * 0.40;
+scale = size / cw_img.GetWidth();
+cw_img  = cw_img.Scale(size, size);
+ccw_img = ccw_img.Scale(size, size);
+mark_img = mark_img.Scale(size, size);
+
+cw_sprite  = Sprite();
+ccw_sprite = Sprite();
+mark_sprite = Sprite(mark_img);
+mark_sprite.SetPosition(cx - size / 2, cy - size / 2, 10);
+cw_sprite.SetPosition(cx - size / 2, cy - size / 2, 5);
+ccw_sprite.SetPosition(cx - size / 2, cy - size / 2, 6);
+
+frame = 0;
+fun refresh() {
+  frame++;
+  # radians per frame; the two layers turn in opposite directions
+  cw_sprite.SetImage(cw_img.Rotate(frame * 0.004));
+  ccw_sprite.SetImage(ccw_img.Rotate(-frame * 0.0025));
+}
+Plymouth.SetRefreshFunction(refresh);

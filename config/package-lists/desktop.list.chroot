@@ -14,3 +14,8 @@ firefox-esr
 pcmanfm
 fonts-dejavu-core
 fonts-dejavu-extra
+plymouth
+plymouth-themes
+lightdm-gtk-greeter
+adwaita-icon-theme
+gnome-themes-extra

@@ -53,6 +53,10 @@ def main():
     d = target / "GNUstep/Defaults"; d.mkdir(parents=True, exist_ok=True)
     (d / "WindowMaker").write_text(defaults)
     (target / ".aims-theme").write_text(theme + "\n")
+    # login screen background follows the theme when we can write the system file
+    gc = Path("/etc/lightdm/lightdm-gtk-greeter.conf")
+    if target == Path(os.path.expanduser("~")) and gc.exists() and os.access(gc, os.W_OK):
+        gc.write_text(gc.read_text().replace("/red.png", f"/{theme}.png").replace("/blue.png", f"/{theme}.png"))
     if reload:
         # ask the running Window Maker to re-read its defaults
         r = subprocess.run(["pidof", "wmaker"], capture_output=True, text=True)
