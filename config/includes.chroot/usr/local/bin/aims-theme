@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Apply an AIMS-OS theme (red or blue) to Window Maker.
+
+Usage:
+  aims-theme red|blue            apply to the current user and reload the desktop
+  aims-theme red|blue --target D write config under D (used at image build time)
+Colours come from /etc/aims-os/<theme>.toml.
+"""
+import os, signal, subprocess, sys, tomllib
+from pathlib import Path
+
+def main():
+    args = sys.argv[1:]
+    if not args or args[0] not in ("red", "blue"):
+        sys.exit(__doc__)
+    theme = args[0]
+    target = Path(os.path.expanduser("~"))
+    reload = True
+    if "--target" in args:
+        target = Path(args[args.index("--target") + 1]); reload = False
+    c = tomllib.loads(Path(f"/etc/aims-os/{theme}.toml").read_text())["colors"]
+    wall = f"/usr/share/aims-os/wallpaper/{theme}.png"
+    font = "DejaVu Sans"
+    defaults = f'''{{
+  WorkspaceBack = (mpixmap, "{wall}", "{c['bg']}");
+  FTitleBack = (solid, "#000000");
+  UTitleBack = (solid, "#0c0c0d");
+  PTitleBack = (solid, "{c['winsel']}");
+  FTitleColor = "{c['hi']}";
+  UTitleColor = "{c['dim']}";
+  PTitleColor = "{c['hi']}";
+  MenuTitleBack = (solid, "#000000");
+  MenuTitleColor = "{c['hi']}";
+  MenuTextBack = (solid, "#2f2f32");
+  MenuTextColor = "{c['text']}";
+  MenuDisabledColor = "#6a6a70";
+  HighlightColor = "{c['base']}";
+  HighlightTextColor = "#ffffff";
+  IconBack = (solid, "#3a3a3e");
+  IconTitleBack = "#000000";
+  IconTitleColor = "{c['text']}";
+  ClipTitleColor = "{c['bright']}";
+  CClipTitleColor = "{c['hi']}";
+  ResizebarBack = (solid, "#2f2f32");
+  WindowTitleFont = "{font}:pixelsize=12";
+  MenuTitleFont = "{font}:pixelsize=12:bold";
+  MenuTextFont = "{font}:pixelsize=12";
+  IconTitleFont = "{font}:pixelsize=9";
+  ClipTitleFont = "{font}:pixelsize=10:bold";
+  DisplayFont = "{font}:pixelsize=12";
+}}
+'''
+    d = target / "GNUstep/Defaults"; d.mkdir(parents=True, exist_ok=True)
+    (d / "WindowMaker").write_text(defaults)
+    (target / ".aims-theme").write_text(theme + "\n")
+    if reload:
+        # ask the running Window Maker to re-read its defaults
+        r = subprocess.run(["pidof", "wmaker"], capture_output=True, text=True)
+        for pid in r.stdout.split():
+            os.kill(int(pid), signal.SIGUSR2)
+
+main()

@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+# Bake the default (red) theme into the skeleton so new users get it.
+/usr/local/bin/aims-theme red --target /etc/skel

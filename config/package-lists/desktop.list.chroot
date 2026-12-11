@@ -12,3 +12,5 @@ fonts-ibm-plex
 # Debian apps for the desktop layer
 firefox-esr
 pcmanfm
+fonts-dejavu-core
+fonts-dejavu-extra

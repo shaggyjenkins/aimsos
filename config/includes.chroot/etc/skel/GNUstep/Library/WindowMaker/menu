@@ -1,0 +1,13 @@
+"AIMS-OS" MENU
+	"Web"          EXEC firefox-esr
+	"Files"        EXEC pcmanfm
+	"Terminal"     EXEC xterm -fa 'DejaVu Sans Mono' -fs 11 -bg black -fg '#d9d9db'
+	"Settings" MENU
+		"Theme: Red"    EXEC aims-theme red
+		"Theme: Blue"   EXEC aims-theme blue
+		"Network"       EXEC nm-connection-editor
+		"Sound"         EXEC pavucontrol
+	"Settings" END
+	"Restart desktop"   RESTART
+	"Quit session"      EXIT
+"AIMS-OS" END
