@@ -11,8 +11,8 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 WORK="$HERE/build/work"
 
 if [ "$(id -u)" -ne 0 ]; then echo "run as root (sudo ./build.sh)" >&2; exit 1; fi
-for t in lb debootstrap xorriso mksquashfs convert curl; do
-  command -v "$t" >/dev/null || { echo "missing: $t  (apt install live-build debootstrap xorriso squashfs-tools imagemagick curl)" >&2; exit 1; }
+for t in lb debootstrap xorriso mksquashfs convert; do
+  command -v "$t" >/dev/null || { echo "missing: $t  (apt install live-build debootstrap xorriso squashfs-tools imagemagick)" >&2; exit 1; }
 done
 
 rm -rf "$WORK"; mkdir -p "$WORK"
@@ -33,18 +33,11 @@ for m in dark light; do
   done
 done
 
-# Browser: Google Chrome from Google's repository when reachable, else Chromium.
+# Browser: Chromium (Debian package). Google Chrome is not bundled: its terms
+# do not allow redistributing it inside our image.
 mkdir -p config/archives
-if curl -fsSL --max-time 30 https://dl.google.com/linux/linux_signing_key.pub -o config/archives/google-chrome.key.chroot \
-   && [ -s config/archives/google-chrome.key.chroot ]; then
-  echo 'deb [arch=amd64] https://dl.google.com/linux/chrome/deb/ stable main' > config/archives/google-chrome.list.chroot
-  echo google-chrome-stable > config/package-lists/browser.list.chroot
-  echo "browser: Google Chrome"
-else
-  rm -f config/archives/google-chrome.key.chroot
-  echo chromium > config/package-lists/browser.list.chroot
-  echo "browser: Chromium (could not reach Google's key)" >&2
-fi
+rm -f config/archives/google-chrome.*
+echo chromium > config/package-lists/browser.list.chroot
 
 lb clean --purge >/dev/null 2>&1 || true
 lb config

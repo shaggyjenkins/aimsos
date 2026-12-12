@@ -14,7 +14,7 @@ Status: early. The first deliverable is a **live ISO** (no installer yet).
 
 On a Debian 13 machine or VM, as root:
 
-    apt install live-build debootstrap xorriso squashfs-tools imagemagick curl
+    apt install live-build debootstrap xorriso squashfs-tools imagemagick
     sudo ./build.sh dark       # or: light  (dark = red accent, light = blue accent)
 
 The ISO lands in `build/out/` with a SHA-256 file. Test it in QEMU or VirtualBox before writing it to USB.
