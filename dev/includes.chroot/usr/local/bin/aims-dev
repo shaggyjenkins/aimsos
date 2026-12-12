@@ -24,6 +24,11 @@ git config --global user.name  >/dev/null 2>&1 || git config --global user.name 
 git config --global user.email >/dev/null 2>&1 || git config --global user.email "aims-os@localhost"
 
 cd "$REPO_DIR"
+if command -v gh >/dev/null && ! gh auth status >/dev/null 2>&1; then
+  echo "GitHub: sign in once so fixes can be pushed (gh auth login, choose HTTPS)."
+  gh auth login || true
+  gh auth setup-git || true
+fi
 echo
 echo "Claude Code starts next. Sign in when it asks (it opens a browser)."
 echo "Tell it what to look at; the repo is $REPO_DIR (branch skeleton)."
