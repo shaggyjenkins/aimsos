@@ -7,7 +7,7 @@ Two ways to run:
 import re, subprocess
 from pathlib import Path
 
-FONT = "IBM Plex Sans 10"
+FONT = "IBM Plex Sans 11"
 XFCONF_DIR = ".config/xfce4/xfconf/xfce-perchannel-xml"
 
 
