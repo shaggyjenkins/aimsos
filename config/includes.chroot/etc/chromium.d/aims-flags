@@ -1,0 +1,4 @@
+# AIMS-OS Chromium defaults.
+# Under KDE, Chromium tries to use KWallet for its password store. The image ships with the wallet
+# off, which can leave Chromium hanging at sign-in pages. Use Chromium's own store instead.
+export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --password-store=basic"
