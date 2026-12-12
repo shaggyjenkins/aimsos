@@ -1,6 +1,7 @@
 "AIMS-OS" MENU
 	"Web"          EXEC x-www-browser
 	"Files"        EXEC pcmanfm
+	"Get apps"     EXEC xterm -fa 'DejaVu Sans Mono' -fs 11 -T "AIMS Apps" -e aims-apps
 	"Terminal"     EXEC xterm -fa 'DejaVu Sans Mono' -fs 11
 	"Appearance" MENU
 		"Dark (red)"    EXEC aims-theme dark

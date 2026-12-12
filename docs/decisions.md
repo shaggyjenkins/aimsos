@@ -14,6 +14,7 @@ Product name: **AIMS-OS**. Repo: `aimsos`. License: GPL-3.0.
 | Browser | Chromium (Debian package), default for web and links. Google Chrome is not bundled because its terms don't allow redistribution in our image | decided |
 | Wallpapers | 24 AIMS Space wallpapers (12 dark, 12 light) in `branding/wallpaper/{dark,light}`, shrunk to JPEG at build time. Default: 05 Broadcast Tower | decided |
 | Window manager | Window Maker as placeholder: it is the NeXTSTEP-style WM and ships in Debian | **open**: needs a test of the global menu and a right-side Dock |
+| Software | Debian apt plus Flatpak with the Flathub remote; `aims-apps` searches both. A graphical AIMS Apps module comes later. Snap is not used | decided |
 | Installer | Calamares, after the live image works | later |
 | Local LLM | Optional, small quantized model, CPU only | later |
 

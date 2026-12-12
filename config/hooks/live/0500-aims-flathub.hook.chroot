@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+# Try to add Flathub at build time; the first-boot service covers a failure.
+flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo \
+  && mkdir -p /var/lib/aims-os && touch /var/lib/aims-os/flathub-added || true
+systemctl enable aims-flathub.service || true

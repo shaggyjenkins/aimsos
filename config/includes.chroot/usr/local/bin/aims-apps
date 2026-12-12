@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""AIMS Apps: search Debian (apt) and Flathub in one place, then install.
+
+  aims-apps            interactive
+  aims-apps <term>     search for <term>
+"""
+import subprocess, sys
+
+def run(cmd):
+    return subprocess.run(cmd, capture_output=True, text=True).stdout
+
+def search(term):
+    out = []
+    for line in run(["flatpak", "search", "--columns=application,name,description", term]).splitlines():
+        parts = line.split("\t")
+        if len(parts) >= 2 and "." in parts[0]:
+            out.append(("flatpak", parts[0], parts[1] + (" - " + parts[2] if len(parts) > 2 else "")))
+    for line in run(["apt-cache", "search", "--names-only", term]).splitlines()[:40]:
+        if " - " in line:
+            name, desc = line.split(" - ", 1)
+            out.append(("apt", name, desc))
+    return out
+
+def install(kind, ident):
+    if kind == "flatpak":
+        cmd = ["sudo", "flatpak", "install", "-y", "flathub", ident]
+    else:
+        cmd = ["sudo", "apt-get", "install", "-y", ident]
+    return subprocess.call(cmd)
+
+def main():
+    term = " ".join(sys.argv[1:]) or input("Search apps: ").strip()
+    if not term:
+        return
+    hits = search(term)
+    if not hits:
+        print("Nothing found. (Flathub needs a network connection.)")
+        return
+    for i, (kind, ident, desc) in enumerate(hits, 1):
+        print(f"{i:2}. [{kind:7}] {ident}  {desc[:70]}")
+    pick = input("\nNumber to install (Enter to quit): ").strip()
+    if pick.isdigit() and 1 <= int(pick) <= len(hits):
+        kind, ident, _ = hits[int(pick) - 1]
+        sys.exit(install(kind, ident))
+
+if __name__ == "__main__":
+    main()

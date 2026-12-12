@@ -1,0 +1,13 @@
+[Unit]
+Description=Add the Flathub remote for AIMS-OS (first boot, needs network)
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=!/var/lib/aims-os/flathub-added
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo && mkdir -p /var/lib/aims-os && touch /var/lib/aims-os/flathub-added'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

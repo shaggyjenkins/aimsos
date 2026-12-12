@@ -4,3 +4,7 @@ python3-tk
 python3-venv
 python3-pip
 sqlite3
+# Software: Flatpak + portals (Flathub remote added by hook / first boot)
+flatpak
+xdg-desktop-portal
+xdg-desktop-portal-gtk
