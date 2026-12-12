@@ -3,5 +3,4 @@ set -e
 # Passwordless sudo for the live user only. This is a live image, not an installed system.
 echo "aims ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/aims-live
 chmod 0440 /etc/sudoers.d/aims-live
-systemctl enable lightdm.service || true
 systemctl enable NetworkManager.service || true

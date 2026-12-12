@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Id": "aims-light",
+    "Name": "AIMS-OS Light",
+    "Description": "Dark panels and popups; missing pieces fall back to Breeze",
+    "Authors": [
+      {
+        "Name": "Four Braddahs Media Inc"
+      }
+    ],
+    "License": "GPL-3.0-or-later",
+    "Version": "0.1"
+  },
+  "KPackageStructure": "Plasma/Theme"
+}

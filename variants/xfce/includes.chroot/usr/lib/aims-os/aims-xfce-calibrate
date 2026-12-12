@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Find the xfce4-panel position codes that put the AIMS-OS menu bar top-left
+and the Dock top-right, then keep them.
+
+Why: the panel stores its position as "p=<n>;x=0;y=0" and the meaning of <n> is not
+documented well enough to trust from memory. So on first login we try candidate
+codes, measure where the panel window really lands, and settle on the first match.
+
+Result is logged to ~/.cache/aims-os/panel-calibration.log. If it ever fails,
+send that file: the next build bakes in the right numbers.
+"""
+import os, re, subprocess, sys, time
+from pathlib import Path
+
+HOME = Path.home()
+LOG = HOME / ".cache/aims-os/panel-calibration.log"
+MARK = HOME / ".config/aims-os/panel-calibrated"
+CH = "xfce4-panel"
+
+TOP_CANDIDATES = [6, 1, 2, 3, 5, 4, 8, 10, 11, 12]
+DOCK_CANDIDATES = [2, 3, 7, 1, 8, 9, 4, 5, 6, 10, 11, 12, 13, 14]
+
+
+def log(msg):
+    LOG.parent.mkdir(parents=True, exist_ok=True)
+    with LOG.open("a") as f:
+        f.write(time.strftime("%H:%M:%S ") + msg + "\n")
+
+
+def sh(*cmd, timeout=15):
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout).stdout
+    except Exception as e:
+        log(f"cmd failed {cmd[0]}: {e}")
+        return ""
+
+
+def screen():
+    out = sh("xwininfo", "-root")
+    w = re.search(r"Width:\s+(\d+)", out); h = re.search(r"Height:\s+(\d+)", out)
+    return (int(w.group(1)), int(h.group(1))) if w and h else (0, 0)
+
+
+def panel_windows():
+    res = []
+    for wid in sh("xdotool", "search", "--class", "xfce4-panel").split():
+        info = sh("xwininfo", "-id", wid)
+        if "IsViewable" not in info:
+            continue
+        g = lambda key: int(re.search(key + r":\s+(-?\d+)", info).group(1))
+        try:
+            res.append(dict(id=wid, x=g("Absolute upper-left X"), y=g("Absolute upper-left Y"),
+                            w=g("Width"), h=g("Height")))
+        except Exception:
+            pass
+    return res
+
+
+def is_top(w, sw):
+    return 18 <= w["h"] <= 45 and w["w"] >= 0.9 * sw and w["y"] <= 2 and w["x"] <= 2
+
+
+def is_dock(w, sw):
+    return 40 <= w["w"] <= 110 and w["h"] >= 150 and w["x"] + w["w"] >= sw - 4 and w["y"] <= 45
+
+
+def set_pos(n, code):
+    sh("xfconf-query", "-c", CH, "-p", f"/panels/panel-{n}/position", "-s", f"p={code};x=0;y=0")
+
+
+def get_pos(n):
+    return sh("xfconf-query", "-c", CH, "-p", f"/panels/panel-{n}/position").strip()
+
+
+def restart():
+    sh("xfce4-panel", "-r", timeout=20)
+    time.sleep(2.5)
+
+
+def wait_for_panel(seconds=45):
+    end = time.time() + seconds
+    while time.time() < end:
+        if panel_windows():
+            return True
+        time.sleep(1)
+    return False
+
+
+def settle(check, sw, tries=6):
+    for _ in range(tries):
+        if any(check(w, sw) for w in panel_windows()):
+            return True
+        time.sleep(1)
+    return False
+
+
+def calibrate(n, name, check, candidates, sw):
+    original = get_pos(n)
+    if settle(check, sw, tries=3):
+        log(f"{name}: initial {original} already correct")
+        return original
+    for code in candidates:
+        set_pos(n, code)
+        restart()
+        ok = settle(check, sw)
+        log(f"{name}: tried p={code} -> {'MATCH' if ok else 'no'}  windows={[(w['x'], w['y'], w['w'], w['h']) for w in panel_windows()]}")
+        if ok:
+            return get_pos(n)
+    if original:
+        sh("xfconf-query", "-c", CH, "-p", f"/panels/panel-{n}/position", "-s", original)
+        restart()
+    log(f"{name}: no candidate matched, restored {original}")
+    return None
+
+
+def main():
+    if MARK.exists() or not os.environ.get("DISPLAY"):
+        return
+    log("calibration start")
+    if not wait_for_panel():
+        log("no panel window appeared; giving up (will retry next login)")
+        return
+    time.sleep(2)
+    sw, sh_ = screen()
+    log(f"screen {sw}x{sh_}")
+    if not sw:
+        return
+    top = calibrate(1, "top bar", is_top, TOP_CANDIDATES, sw)
+    dock = calibrate(2, "dock", is_dock, DOCK_CANDIDATES, sw)
+    log(f"result top={top} dock={dock}")
+    MARK.parent.mkdir(parents=True, exist_ok=True)
+    MARK.write_text(f"top={top}\ndock={dock}\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Four Braddahs Media Inc"
+      }
+    ],
+    "Id": "org.aims.light",
+    "Name": "AIMS-OS Light",
+    "Description": "AIMS-OS appearance, blue accent",
+    "License": "GPL-3.0-or-later",
+    "Version": "0.1",
+    "Website": "https://github.com/shaggyjenkins/aimsos"
+  },
+  "KPackageStructure": "Plasma/LookAndFeel"
+}

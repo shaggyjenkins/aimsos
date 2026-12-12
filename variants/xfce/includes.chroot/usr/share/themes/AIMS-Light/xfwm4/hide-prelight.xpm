@@ -1,0 +1,27 @@
+/* XPM */
+static char * hide_prelight[] = {
+"18 18 5 2",
+"  c None",
+"aa c #000000",
+"ab c #1c4fa0",
+"ac c #1c6ad6",
+"ad c #f4f4f5",
+"acacacacacacacacacacacacacacacacacac",
+"acacacacacacacacacacacacacacacacacac",
+"acacababababababababababababababaaaa",
+"acacababababababababababababababaaaa",
+"acacababababababababababababababaaaa",
+"acacababababababababababababababaaaa",
+"acacababababababababababababababaaaa",
+"acacababababababababababababababaaaa",
+"acacababababababababababababababaaaa",
+"acacababababababababababababababaaaa",
+"acacababababababababababababababaaaa",
+"acacabababadadadadadadadadabababaaaa",
+"acacabababadadadadadadadadabababaaaa",
+"acacababababababababababababababaaaa",
+"acacababababababababababababababaaaa",
+"acacababababababababababababababaaaa",
+"acacaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+"acacaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+};

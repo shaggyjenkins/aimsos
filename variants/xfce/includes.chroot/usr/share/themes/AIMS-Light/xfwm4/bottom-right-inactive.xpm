@@ -1,0 +1,12 @@
+/* XPM */
+static char * bottom_right_inactive[] = {
+"16 4 4 2",
+"  c None",
+"aa c #8a94a6",
+"ab c #d8dde6",
+"ac c #f4f6fa",
+"acacacacacacacacacacacacacacacaa",
+"abababababababababababababababaa",
+"abababababababababababababababaa",
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+};

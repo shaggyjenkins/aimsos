@@ -1,0 +1,12 @@
+/* XPM */
+static char * bottom_inactive[] = {
+"4 4 4 2",
+"  c None",
+"aa c #8a94a6",
+"ab c #d8dde6",
+"ac c #f4f6fa",
+"acacacac",
+"abababab",
+"abababab",
+"aaaaaaaa"
+};

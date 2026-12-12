@@ -1,0 +1,27 @@
+/* XPM */
+static char * stick_pressed[] = {
+"18 18 5 2",
+"  c None",
+"aa c #000000",
+"ab c #0b3d91",
+"ac c #1c6ad6",
+"ad c #f4f4f5",
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+"aaaaababababababababababababababacac",
+"aaaaababababababababababababababacac",
+"aaaaababababababababababababababacac",
+"aaaaababababababababababababababacac",
+"aaaaababababababababababababababacac",
+"aaaaabababababadadadadabababababacac",
+"aaaaabababababadadadadabababababacac",
+"aaaaabababababadadadadabababababacac",
+"aaaaabababababadadadadabababababacac",
+"aaaaababababababababababababababacac",
+"aaaaababababababababababababababacac",
+"aaaaababababababababababababababacac",
+"aaaaababababababababababababababacac",
+"aaaaababababababababababababababacac",
+"aaaaacacacacacacacacacacacacacacacac",
+"aaaaacacacacacacacacacacacacacacacac"
+};

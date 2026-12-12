@@ -1,0 +1,27 @@
+# Xfce variant. Names checked against Debian 13 (trixie).
+xfce4
+xfce4-terminal
+xfce4-notifyd
+xfce4-power-manager
+xfce4-pulseaudio-plugin
+xfce4-screenshooter
+xfce4-taskmanager
+xfce4-docklike-plugin
+xfce4-appmenu-plugin
+appmenu-gtk3-module
+thunar
+thunar-volman
+thunar-archive-plugin
+xarchiver
+mousepad
+ristretto
+atril
+lightdm
+lightdm-gtk-greeter
+lxpolkit
+blueman
+gvfs-backends
+gvfs-fuse
+udisks2
+xdotool
+x11-utils

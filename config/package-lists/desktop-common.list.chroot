@@ -1,0 +1,16 @@
+# Shared by every desktop variant. Display manager and desktop live in variants/<name>/.
+# X11 session. Nouveau (open) driver covers older Nvidia (Fermi); Mesa covers AMD/Intel.
+xorg
+xserver-xorg-video-nouveau
+xserver-xorg-video-amdgpu
+mesa-utils
+xdg-utils
+xdg-user-dirs
+fonts-ibm-plex
+fonts-dejavu-core
+fonts-dejavu-extra
+fonts-noto-color-emoji
+plymouth
+plymouth-themes
+adwaita-icon-theme
+gnome-themes-extra

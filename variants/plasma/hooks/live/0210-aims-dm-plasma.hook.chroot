@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+systemctl enable sddm.service || true
+echo /usr/sbin/sddm > /etc/X11/default-display-manager || true

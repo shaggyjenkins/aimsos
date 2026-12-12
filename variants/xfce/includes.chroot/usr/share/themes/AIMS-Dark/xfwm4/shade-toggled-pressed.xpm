@@ -1,0 +1,27 @@
+/* XPM */
+static char * shade_toggled_pressed[] = {
+"18 18 5 2",
+"  c None",
+"aa c #000000",
+"ab c #8f1a1a",
+"ac c #f4f4f5",
+"ad c #ff4a3d",
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+"aaaaababababababababababababababadad",
+"aaaaababababababababababababababadad",
+"aaaaababababababababababababababadad",
+"aaaaabababacacacacacacacacabababadad",
+"aaaaabababacacacacacacacacabababadad",
+"aaaaababababababababababababababadad",
+"aaaaababababababababababababababadad",
+"aaaaabababababacacacacabababababadad",
+"aaaaababababababacacababababababadad",
+"aaaaababababababababababababababadad",
+"aaaaababababababababababababababadad",
+"aaaaababababababababababababababadad",
+"aaaaababababababababababababababadad",
+"aaaaababababababababababababababadad",
+"aaaaadadadadadadadadadadadadadadadad",
+"aaaaadadadadadadadadadadadadadadadad"
+};

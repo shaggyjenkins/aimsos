@@ -15,18 +15,23 @@ Status: early. The first deliverable is a **live ISO** (no installer yet).
 On a Debian 13 machine or VM, as root:
 
     apt install live-build debootstrap xorriso squashfs-tools imagemagick
-    sudo ./build.sh dark       # or: light  (dark = red accent, light = blue accent)
+    sudo ./build.sh dark xfce      # appearance: dark (red) or light (blue); desktop: xfce, plasma or wmaker
+    sudo ./build.sh dark plasma
+
+Two desktops are being built side by side to see which one adapts best to the design. Both aim at the NeXT layout (menu top-left, Dock right) without giving up a working desktop. `wmaker` is the old skeleton, kept for reference. See `docs/variants.md` for what to test and what to send back.
 
 The ISO lands in `build/out/` with a SHA-256 file. Test it in QEMU or VirtualBox before writing it to USB.
 
-    qemu-system-x86_64 -m 4096 -enable-kvm -cdrom build/out/aims-os-live-dark-*.iso
+    qemu-system-x86_64 -m 4096 -enable-kvm -cdrom build/out/aims-os-live-xfce-dark-*.iso
 
 The build has not been run yet. Expect the first run to turn up package-name or config fixes.
 
 ## Layout
 
     auto/       live-build config (distribution, boot, image type)
-    config/     package lists, hooks, files copied into the image
+    config/     shared base: package lists, hooks, files copied into every image
+    variants/   per-desktop overlays (xfce, plasma, wmaker) laid over config/ at build time
+    tools/      generators for the window-frame and Plasma themes (output is committed)
     branding/   logos (animated SVG) and theme tokens
     aims/       core and tile modules (manifests; see docs/tile-contract.md)
     docs/       design, tile contract, wall loop spec, decisions

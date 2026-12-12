@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+systemctl enable lightdm.service || true
+# Default session for anything that asks.
+update-alternatives --set x-session-manager /usr/bin/xfce4-session 2>/dev/null || true

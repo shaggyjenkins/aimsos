@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=AIMS-OS appearance
+Exec=/usr/local/bin/aims-theme --session
+OnlyShowIn=XFCE;KDE;
+NoDisplay=true

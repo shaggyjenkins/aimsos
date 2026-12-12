@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=AIMS-OS panel calibration
+Exec=/usr/lib/aims-os/aims-xfce-calibrate
+OnlyShowIn=XFCE;
+NoDisplay=true

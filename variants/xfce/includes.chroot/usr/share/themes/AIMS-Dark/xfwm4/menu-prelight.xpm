@@ -1,0 +1,27 @@
+/* XPM */
+static char * menu_prelight[] = {
+"18 18 5 2",
+"  c None",
+"aa c #000000",
+"ab c #7a1414",
+"ac c #f4f4f5",
+"ad c #ff4a3d",
+"adadadadadadadadadadadadadadadadadad",
+"adadadadadadadadadadadadadadadadadad",
+"adadababababababababababababababaaaa",
+"adadababababababababababababababaaaa",
+"adadababababababababababababababaaaa",
+"adadababababababababababababababaaaa",
+"adadabababacacacacacacacacabababaaaa",
+"adadababababacacacacacacababababaaaa",
+"adadabababababacacacacabababababaaaa",
+"adadababababababacacababababababaaaa",
+"adadababababababababababababababaaaa",
+"adadababababababababababababababaaaa",
+"adadababababababababababababababaaaa",
+"adadababababababababababababababaaaa",
+"adadababababababababababababababaaaa",
+"adadababababababababababababababaaaa",
+"adadaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+"adadaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+};

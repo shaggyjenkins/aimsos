@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 # AIMS-OS live image build. Run as root on a Debian 13 (trixie) machine or VM.
-# Usage: sudo ./build.sh [dark|light]    (default appearance: dark; red=dark, blue=light)
+# Usage: sudo ./build.sh [dark|light] [xfce|plasma|wmaker]
+#   appearance: dark (red accent, default) or light (blue accent); red=dark, blue=light
+#   variant:    which desktop to build (default xfce). wmaker is the legacy skeleton.
 set -euo pipefail
 
 MODE="${1:-dark}"
 case "$MODE" in red) MODE=dark;; blue) MODE=light;; esac
 case "$MODE" in dark|light) ;; *) echo "appearance must be dark (red) or light (blue)" >&2; exit 2;; esac
+VARIANT="${2:-xfce}"
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 WORK="$HERE/build/work"
@@ -15,13 +18,17 @@ for t in lb debootstrap xorriso mksquashfs convert; do
   command -v "$t" >/dev/null || { echo "missing: $t  (apt install live-build debootstrap xorriso squashfs-tools imagemagick)" >&2; exit 1; }
 done
 
+[ -d "$HERE/variants/$VARIANT" ] || { echo "unknown variant '$VARIANT' (xfce, plasma, wmaker)" >&2; exit 2; }
+
 rm -rf "$WORK"; mkdir -p "$WORK"
 cp -a "$HERE/config" "$WORK/config"
 cp -a "$HERE/auto" "$WORK/auto"
+# Overlay the chosen desktop on the shared base.
+cp -a "$HERE/variants/$VARIANT/." "$WORK/config/"
 cd "$WORK"
 
-# Default appearance for this image (a system setting; changeable after boot).
-echo "mode = \"$MODE\"" > config/includes.chroot/etc/aims-os/system.toml
+# Default appearance and desktop for this image (system settings; appearance changeable after boot).
+printf 'mode = "%s"\nvariant = "%s"\n' "$MODE" "$VARIANT" > config/includes.chroot/etc/aims-os/system.toml
 
 # Wallpapers: shrink and rename the originals from branding/wallpaper/{dark,light}.
 for m in dark light; do
@@ -45,7 +52,7 @@ lb build 2>&1 | tee "$HERE/build/build.log"
 
 mkdir -p "$HERE/build/out"
 ISO="$(ls -1 "$WORK"/*.iso | head -1)"
-OUT="$HERE/build/out/aims-os-live-$MODE-$(date +%Y%m%d).iso"
+OUT="$HERE/build/out/aims-os-live-$VARIANT-$MODE-$(date +%Y%m%d).iso"
 mv "$ISO" "$OUT"
 ( cd "$HERE/build/out" && sha256sum "$(basename "$OUT")" > "$(basename "$OUT").sha256" )
 echo "built: $OUT"

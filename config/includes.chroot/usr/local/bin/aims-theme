@@ -1,118 +1,86 @@
 #!/usr/bin/env python3
-"""Apply an AIMS-OS appearance to Window Maker.
+"""AIMS-OS appearance switch. One setting for the whole system.
 
   aims-theme dark|light            set appearance (red = dark, blue = light)
-  aims-theme --wallpaper default   reset to the default wallpaper for this appearance
+  aims-theme --wallpaper default   reset to this appearance's default wallpaper
+  aims-theme --session             re-apply the saved appearance (runs at login)
   aims-theme [mode] --target DIR   write config under DIR (image build time)
 
-Dark uses the red accent, light uses the blue accent.
-Colours come from /etc/aims-os/<mode>.toml. State is kept in ~/.config/aims-os/appearance.
+Dark uses the red accent, light uses the blue accent. Colours come from
+/etc/aims-os/<mode>.toml. State is kept in ~/.config/aims-os/appearance.
+The desktop-specific work is done by /usr/lib/aims-os/appliers/<variant>.py,
+where <variant> is set in /etc/aims-os/system.toml (xfce, plasma or wmaker).
 """
-import os, signal, subprocess, sys, tomllib
+import importlib.util, os, subprocess, sys, tomllib
 from pathlib import Path
 
 ALIAS = {"red": "dark", "blue": "light", "dark": "dark", "light": "light"}
 SHARE = "/usr/share/aims-os"
-DEFAULT_WALL = {"dark": f"{SHARE}/wallpapers/dark/05 Broadcast Tower.jpg",
-                "light": f"{SHARE}/wallpapers/light/05 Broadcast Tower.jpg"}
+APPLIERS = "/usr/lib/aims-os/appliers"
+DEFAULT_WALL = {m: f"{SHARE}/wallpapers/{m}/05 Broadcast Tower.jpg" for m in ("dark", "light")}
 RING = {"dark": f"{SHARE}/wallpaper/ring-dark.png", "light": f"{SHARE}/wallpaper/ring-light.png"}
 
-def system_default():
+
+def system_conf():
     try:
-        return ALIAS.get(tomllib.loads(Path("/etc/aims-os/system.toml").read_text()).get("mode", "dark"), "dark")
+        return tomllib.loads(Path("/etc/aims-os/system.toml").read_text())
     except Exception:
-        return "dark"
+        return {}
+
+
+def sudo_write(path, text):
+    """Write a root-owned file: directly if we can, else via passwordless sudo (live image)."""
+    p = Path(path)
+    if not p.exists():
+        return False
+    try:
+        if os.access(p, os.W_OK):
+            p.write_text(text)
+            return True
+        r = subprocess.run(["sudo", "-n", "tee", str(p)], input=text, text=True,
+                           capture_output=True, timeout=10)
+        return r.returncode == 0
+    except Exception:
+        return False
+
 
 def main():
     args = sys.argv[1:]
     if "-h" in args or "--help" in args:
         sys.exit(__doc__)
     home = Path(os.path.expanduser("~"))
-    target = home; reload = True
+    target, reload = home, True
     if "--target" in args:
         i = args.index("--target"); target = Path(args[i + 1]); reload = False
         del args[i:i + 2]
-    keep_wall = False
+    force_wall = False
     if "--wallpaper" in args:
-        i = args.index("--wallpaper"); del args[i:i + 2]
-    else:
-        keep_wall = True
+        i = args.index("--wallpaper"); del args[i:i + 2]; force_wall = True
+    session = "--session" in args
+    args = [a for a in args if a != "--session"]
+
     state = target / ".config/aims-os/appearance"
-    mode = None
-    for a in args:
-        if a in ALIAS: mode = ALIAS[a]
-    if mode is None:
-        mode = ALIAS.get(state.read_text().strip(), None) if state.exists() else None
-    if mode is None:
-        mode = system_default()
-    c = tomllib.loads(Path(f"/etc/aims-os/{mode}.toml").read_text())["colors"]
-    light = mode == "light"
-    font = "DejaVu Sans"
-    wall = DEFAULT_WALL[mode]
-    if not Path(wall).exists():
-        wall = RING[mode]
-    # keep a user-chosen wallpaper only when the appearance did not change
-    prev = state.read_text().strip() if state.exists() else None
-    if keep_wall and prev == mode and (target / "GNUstep/Defaults/WindowMaker").exists() and reload:
-        old = (target / "GNUstep/Defaults/WindowMaker").read_text()
-        for line in old.splitlines():
-            if "WorkspaceBack" in line and "pixmap" in line:
-                wall_line = line.strip(); break
-        else:
-            wall_line = None
-    else:
-        wall_line = None
-    if wall_line is None:
-        wall_line = f'WorkspaceBack = (mpixmap, "{wall}", "{c["bg"]}");'
-    menu_back = "#d8dde6" if light else "#2f2f32"
-    menu_text = "#111827" if light else c["text"]
-    menu_dis = "#8a94a6" if light else "#6a6a70"
-    icon_back = "#c9d1de" if light else "#3a3a3e"
-    resize = "#c0c8d6" if light else "#2f2f32"
-    title_txt = "#ffffff"
-    defaults = f'''{{
-  {wall_line}
-  FTitleBack = (solid, "#000000");
-  UTitleBack = (solid, "#1a1a1d");
-  PTitleBack = (solid, "{c['winsel']}");
-  FTitleColor = "{title_txt}";
-  UTitleColor = "#a4a4aa";
-  PTitleColor = "{title_txt}";
-  MenuTitleBack = (solid, "#000000");
-  MenuTitleColor = "{title_txt}";
-  MenuTextBack = (solid, "{menu_back}");
-  MenuTextColor = "{menu_text}";
-  MenuDisabledColor = "{menu_dis}";
-  HighlightColor = "{c['base']}";
-  HighlightTextColor = "#ffffff";
-  IconBack = (solid, "{icon_back}");
-  IconTitleBack = "#000000";
-  IconTitleColor = "#e8e8ea";
-  ClipTitleColor = "{c['bright']}";
-  CClipTitleColor = "{c['hi'] if not light else '#000000'}";
-  ResizebarBack = (solid, "{resize}");
-  WindowTitleFont = "{font}:pixelsize=12";
-  MenuTitleFont = "{font}:pixelsize=12:bold";
-  MenuTextFont = "{font}:pixelsize=12";
-  IconTitleFont = "{font}:pixelsize=9";
-  ClipTitleFont = "{font}:pixelsize=10:bold";
-  DisplayFont = "{font}:pixelsize=12";
-}}
-'''
-    d = target / "GNUstep/Defaults"; d.mkdir(parents=True, exist_ok=True)
-    (d / "WindowMaker").write_text(defaults)
+    prev = ALIAS.get(state.read_text().strip()) if state.exists() else None
+    mode = next((ALIAS[a] for a in args if a in ALIAS), None) or prev \
+        or ALIAS.get(system_conf().get("mode", "dark"), "dark")
+
+    colors = tomllib.loads(Path(f"/etc/aims-os/{mode}.toml").read_text())["colors"]
+    wall = DEFAULT_WALL[mode] if Path(DEFAULT_WALL[mode]).exists() else RING[mode]
+    variant = os.environ.get("AIMS_VARIANT") or system_conf().get("variant", "xfce")
+
+    ctx = dict(mode=mode, light=(mode == "light"), colors=colors, wall=wall, ring=RING[mode],
+               target=target, reload=reload, session=session,
+               reset_wall=force_wall or (not reload) or (prev != mode),
+               sudo_write=sudo_write, share=SHARE)
+    spec = importlib.util.spec_from_file_location(variant, f"{APPLIERS}/{variant}.py")
+    if spec is None or not Path(f"{APPLIERS}/{variant}.py").exists():
+        sys.exit(f"aims-theme: no applier for variant '{variant}'")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply(ctx)
+
     state.parent.mkdir(parents=True, exist_ok=True)
     state.write_text(mode + "\n")
-    gc = Path("/etc/lightdm/lightdm-gtk-greeter.conf")
-    if reload and gc.exists() and os.access(gc, os.W_OK):
-        t = gc.read_text()
-        import re
-        t = re.sub(r"(?m)^background=.*$", f"background={RING[mode]}", t)
-        t = re.sub(r"(?m)^theme-name=.*$", "theme-name=" + ("Adwaita" if light else "Adwaita-dark"), t)
-        gc.write_text(t)
-    if reload:
-        r = subprocess.run(["pidof", "wmaker"], capture_output=True, text=True)
-        for pid in r.stdout.split():
-            os.kill(int(pid), signal.SIGUSR2)
+
 
 main()

@@ -1,0 +1,7 @@
+# Legacy variant: Window Maker only. Not built by default.
+lightdm
+lightdm-gtk-greeter
+wmaker
+xterm
+feh
+pcmanfm

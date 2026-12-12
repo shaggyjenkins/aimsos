@@ -1,0 +1,4 @@
+# AIMS-OS ships Chromium. Keep desktop metapackage recommends from pulling these in.
+Package: firefox-esr firefox libreoffice-core
+Pin: release o=Debian
+Pin-Priority: -1

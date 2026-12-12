@@ -1,0 +1,16 @@
+# Plasma variant (Plasma 6.3 in trixie). X11 session is the default for old Nvidia/iMac hardware.
+kde-plasma-desktop
+kwin-x11
+sddm
+sddm-theme-breeze
+breeze-gtk-theme
+xdg-desktop-portal-kde
+dolphin
+konsole
+kate
+ark
+gwenview
+okular
+spectacle
+kcalc
+udisks2

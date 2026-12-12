@@ -1,0 +1,27 @@
+/* XPM */
+static char * shade_prelight[] = {
+"18 18 5 2",
+"  c None",
+"aa c #000000",
+"ab c #7a1414",
+"ac c #f4f4f5",
+"ad c #ff4a3d",
+"adadadadadadadadadadadadadadadadadad",
+"adadadadadadadadadadadadadadadadadad",
+"adadababababababababababababababaaaa",
+"adadababababababababababababababaaaa",
+"adadababababababababababababababaaaa",
+"adadabababacacacacacacacacabababaaaa",
+"adadabababacacacacacacacacabababaaaa",
+"adadababababababababababababababaaaa",
+"adadababababababababababababababaaaa",
+"adadababababababacacababababababaaaa",
+"adadabababababacacacacabababababaaaa",
+"adadababababacacacacacacababababaaaa",
+"adadababababababababababababababaaaa",
+"adadababababababababababababababaaaa",
+"adadababababababababababababababaaaa",
+"adadababababababababababababababaaaa",
+"adadaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+"adadaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+};

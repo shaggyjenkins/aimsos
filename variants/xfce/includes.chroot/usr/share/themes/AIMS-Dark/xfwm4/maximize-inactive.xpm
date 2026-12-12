@@ -1,0 +1,27 @@
+/* XPM */
+static char * maximize_inactive[] = {
+"18 18 5 2",
+"  c None",
+"aa c #000000",
+"ab c #1a1a1d",
+"ac c #3a3a3e",
+"ad c #6a6a70",
+"acacacacacacacacacacacacacacacacacac",
+"acacacacacacacacacacacacacacacacacac",
+"acacababababababababababababababaaaa",
+"acacababababababababababababababaaaa",
+"acacababababababababababababababaaaa",
+"acacabababadadadadadadadadabababaaaa",
+"acacabababadadadadadadadadabababaaaa",
+"acacabababadababababababadabababaaaa",
+"acacabababadababababababadabababaaaa",
+"acacabababadababababababadabababaaaa",
+"acacabababadababababababadabababaaaa",
+"acacabababadababababababadabababaaaa",
+"acacabababadadadadadadadadabababaaaa",
+"acacababababababababababababababaaaa",
+"acacababababababababababababababaaaa",
+"acacababababababababababababababaaaa",
+"acacaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+"acacaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+};
