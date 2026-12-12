@@ -15,6 +15,7 @@ Product name: **AIMS-OS**. Repo: `aimsos`. License: GPL-3.0.
 | Wallpapers | 24 AIMS Space wallpapers (12 dark, 12 light) in `branding/wallpaper/{dark,light}`, shrunk to JPEG at build time. Default: 05 Broadcast Tower | decided |
 | Desktop | Build **Xfce** and **KDE Plasma** variants side by side, both styled to the design (menu top-left, Dock right), then keep the one that adapts best. Function first, form adapted to it. Window Maker stays as a legacy variant | **open**: decided by testing on the iMac |
 | Software | Debian apt plus Flatpak with the Flathub remote; `aims-apps` searches both. A graphical AIMS Apps module comes later. Snap is not used | decided |
+| Audience | Any station, not just HRN. All stream, analytics and social accounts are user-entered in a Connections app; nothing station-specific ships in the image. See `docs/connections.md` | decided |
 | Installer | Calamares, after the live image works | later |
 | Local LLM | Optional, small quantized model, CPU only | later |
 
