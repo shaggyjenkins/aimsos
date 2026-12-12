@@ -13,7 +13,7 @@ Product name: **AIMS-OS**. Repo: `aimsos`. License: GPL-3.0.
 | Appearance | System setting: **Dark (red accent)** or **Light (blue accent)**, matching the two logos and the wallpaper sets | decided |
 | Browser | Chromium (Debian package), default for web and links. Google Chrome is not bundled because its terms don't allow redistribution in our image | decided |
 | Wallpapers | 24 AIMS Space wallpapers (12 dark, 12 light) in `branding/wallpaper/{dark,light}`, shrunk to JPEG at build time. Default: 05 Broadcast Tower | decided |
-| Desktop | Build **Xfce** and **KDE Plasma** variants side by side, both styled to the design (menu top-left, Dock right), then keep the one that adapts best. Function first, form adapted to it. Window Maker stays as a legacy variant | **open**: decided by testing on the iMac |
+| Desktop | **Xfce** is the desktop for now. Plasma was built and tested side by side on the iMac and parked: Dock panel did not appear, no way to a terminal, Chromium and sign-in locked up, no working login path. The Plasma variant stays in `variants/plasma/` and can be built again later (`build.sh dark plasma`). Window Maker stays as a legacy variant | decided (revisit Plasma later) |
 | Software | Debian apt plus Flatpak with the Flathub remote; `aims-apps` searches both. A graphical AIMS Apps module comes later. Snap is not used | decided |
 | Audience | Any station, not just HRN. All stream, analytics and social accounts are user-entered in a Connections app; nothing station-specific ships in the image. See `docs/connections.md` | decided |
 | Installer | Calamares, after the live image works | later |
@@ -21,6 +21,9 @@ Product name: **AIMS-OS**. Repo: `aimsos`. License: GPL-3.0.
 
 ## How we build
 Build it, try to break it, rebuild the pieces from what we learned. Each build ships with a test sheet (`docs/variants.md`); what breaks decides the next change. The Xfce variant logs its own panel calibration to `~/.cache/aims-os/panel-calibration.log` so failures come back as data.
+
+## Plasma test, 2026-12-11
+Booted and looked right (wallpaper, top bar, tray). Failed on: right-edge Dock panel not created, no terminal reachable from the desktop, Chromium hanging on sign-in. Causes not found (suspects: KWallet with the wallet disabled, KWin compositing on the nouveau Fermi card, panel layout script). Fixes already in the repo but untested: full-height Dock panel, Chromium basic password store. Lesson kept for any desktop: always give a way to open a terminal (shortcut and launcher) that does not depend on the Dock.
 
 ## Goal
 AIMS-OS is the perfected version of the AIMS in use today (v1). Every v1 feature, tile and rule must be accounted for in AIMS-OS: kept, improved, or deliberately dropped with a reason. See `docs/tile-contract.md` section 11 for the tile-by-tile mapping.
