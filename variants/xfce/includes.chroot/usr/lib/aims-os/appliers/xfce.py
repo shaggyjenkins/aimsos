@@ -169,7 +169,11 @@ def set_wallpaper(path):
         base = f"/backdrop/screen0/monitor{o}/workspace0"
         for key, typ, val in (("last-image", "string", path), ("image-style", "int", "5"), ("color-style", "int", "0")):
             run("xfconf-query", "-c", "xfce4-desktop", "-p", f"{base}/{key}", "-n", "-t", typ, "-s", val)
+        # Debian's desktop-base also seeds monitor-level last-image / last-single-image; set those too.
+        for key in ("last-image", "last-single-image"):
+            run("xfconf-query", "-c", "xfce4-desktop", "-p", f"/backdrop/screen0/monitor{o}/{key}", "-n", "-t", "string", "-s", path)
     run("xfconf-query", "-c", "xfce4-desktop", "-p", "/backdrop/single-workspace-mode", "-n", "-t", "bool", "-s", "true")
+    run("xfdesktop", "--reload")
 
 
 def apply(ctx):
