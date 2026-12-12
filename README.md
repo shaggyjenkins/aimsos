@@ -17,6 +17,7 @@ On a Debian 13 machine or VM, as root:
     apt install live-build debootstrap xorriso squashfs-tools imagemagick
     sudo ./build.sh dark xfce      # appearance: dark (red) or light (blue); desktop: xfce, plasma or wmaker
     sudo ./build.sh dark plasma
+    sudo ./build.sh dark xfce dev   # adds `aims-dev`: installs Claude Code on the running system for debugging
 
 Two desktops are being built side by side to see which one adapts best to the design. Both aim at the NeXT layout (menu top-left, Dock right) without giving up a working desktop. `wmaker` is the old skeleton, kept for reference. See `docs/variants.md` for what to test and what to send back.
 
