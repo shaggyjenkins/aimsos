@@ -41,12 +41,13 @@ Boot the USB, then note PASS / FAIL / odd for each. Photos help.
 
 - Qt apps do not follow the GTK colours on Xfce. GTK apps do not follow the Plasma scheme automatically on Plasma.
 - Plasma panel layout is applied once, on first login. If the panels look wrong after a theme change, say so; that is a finding.
-- Xfce Dock pinning is a best guess at docklike's config file.
+- Xfce Dock pinning works (confirmed on an iMac): `~/.config/xfce4/panel/docklike-10.rc`, `[user]` `pinned=` takes short ids (`thunar;chromium;...`). Pinning from the Dock menu rewrites it with full `.desktop` paths; both forms load.
+- Xfce top bar: with the desktop focused, the global menu shows its own built-in "Desktop" menu (Files, Documents, Music, Pictures, Video open the home folders). That comes from the appmenu plugin, has no off switch, and is not an AIMS-OS item.
 - Per-app global menus only show for apps that export one (many GTK apps do, Chromium does not).
 - The AIMS wall, tiles and Ask AIMS are not in these builds.
 
 ## Send back
 
 - Your answers to the test sheet.
-- Xfce only: `cat ~/.cache/aims-os/panel-calibration.log`. It records which panel position codes worked.
+- Xfce only: `cat ~/.cache/aims-os/panel-calibration.log`. It records which panel position codes worked. It runs once per user; `/usr/lib/aims-os/aims-xfce-calibrate --force` runs it again.
 - Anything that looked wrong, as a photo.
