@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
-<rect width="2560" height="1440" fill="#050b14"/>
-<g transform="translate(718.4,158.4) scale(0.9360)" opacity="0.55">
-<g  style="--d:40s"><circle cx="600" cy="600" r="591" fill="none" stroke="#3aa0ff" stroke-width="5" pathLength="100" stroke-dasharray="38 6 14 3 22 17"/></g><g  style="--d:64s"><circle cx="600" cy="600" r="566" fill="none" stroke="#0b3d91" stroke-width="28" pathLength="100" stroke-dasharray="62 4 24 10"/></g><g  style="--d:90s"><circle cx="600" cy="600" r="541" fill="none" stroke="#3a3a3e" stroke-width="10" pathLength="100" stroke-dasharray="30 5 20 5 25 15"/></g><g  style="--d:120s"><circle cx="600" cy="600" r="528" fill="none" stroke="#3aa0ff" stroke-width="13" pathLength="100" stroke-dasharray="0.35 0.9"/></g><g  style="--d:50s"><circle cx="600" cy="600" r="515" fill="none" stroke="#8cc8ff" stroke-width="3" pathLength="100" stroke-dasharray="45 5 20 30"/></g><g  style="--d:75s"><circle cx="600" cy="600" r="579" fill="none" stroke="#8cc8ff" stroke-width="4" pathLength="100" stroke-dasharray="12 8 30 6 8 36"/></g>
-<polygon points="255,738 600,78 946,738 829,793 600,265 372,793" fill="#ffffff" opacity="0.9"/>
-</g>
-</svg>

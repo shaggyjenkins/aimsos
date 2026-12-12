@@ -1,10 +1,17 @@
 "AIMS-OS" MENU
-	"Web"          EXEC chromium
+	"Web"          EXEC x-www-browser
 	"Files"        EXEC pcmanfm
-	"Terminal"     EXEC xterm -fa 'DejaVu Sans Mono' -fs 11 -bg black -fg '#d9d9db'
+	"Terminal"     EXEC xterm -fa 'DejaVu Sans Mono' -fs 11
+	"Appearance" MENU
+		"Dark (red)"    EXEC aims-theme dark
+		"Light (blue)"  EXEC aims-theme light
+	"Appearance" END
+	"Wallpaper" MENU
+		"AIMS default"  EXEC aims-theme --wallpaper default
+		"Dark set"      OPEN_MENU /usr/share/aims-os/wallpapers/dark WITH wmsetbg -u -s
+		"Light set"     OPEN_MENU /usr/share/aims-os/wallpapers/light WITH wmsetbg -u -s
+	"Wallpaper" END
 	"Settings" MENU
-		"Theme: Red"    EXEC aims-theme red
-		"Theme: Blue"   EXEC aims-theme blue
 		"Network"       EXEC nm-connection-editor
 		"Sound"         EXEC pavucontrol
 	"Settings" END

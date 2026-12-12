@@ -10,7 +10,9 @@ Product name: **AIMS-OS**. Repo: `aimsos`. License: GPL-3.0.
 | Graphics | Open drivers (nouveau, amdgpu, modesetting). Nvidia proprietary is out: Fermi cards are unsupported by current drivers | decided |
 | Tiles | Modules inside one host (aims-core); can be disabled and re-enabled | decided |
 | Meta, YouTube | Direct APIs, one daemon/module each | decided |
-| Theme | System setting, red or blue | decided |
+| Appearance | System setting: **Dark (red accent)** or **Light (blue accent)**, matching the two logos and the wallpaper sets | decided |
+| Browser | Google Chrome from Google's repository (fetched at build time); falls back to Chromium if Google is unreachable | decided. **Do not publish an ISO containing Chrome without checking Google's redistribution terms.** Personal builds are fine. |
+| Wallpapers | 24 AIMS Space wallpapers (12 dark, 12 light) in `branding/wallpaper/{dark,light}`, shrunk to JPEG at build time. Default: 05 Broadcast Tower | decided |
 | Window manager | Window Maker as placeholder: it is the NeXTSTEP-style WM and ships in Debian | **open**: needs a test of the global menu and a right-side Dock |
 | Installer | Calamares, after the live image works | later |
 | Local LLM | Optional, small quantized model, CPU only | later |

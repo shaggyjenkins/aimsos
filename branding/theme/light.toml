@@ -1,0 +1,16 @@
+# AIMS-OS appearance: Light (blue accent)
+accent_name = "blue"
+[colors]
+bg = "#eef2f8"
+panel = "#dfe6f0"
+panel2 = "#e8edf5"
+line = "#b8c4d6"
+text = "#1b2638"
+dim = "#5a6b85"
+hi = "#0a1220"
+base = "#0b3d91"
+bright = "#1c6ad6"
+pale = "#8cc8ff"
+deep = "#0b3d91"
+winsel = "#1c4fa0"
+iconbg = "#c9d1de"

@@ -1,47 +1,96 @@
 #!/usr/bin/env python3
-"""Apply an AIMS-OS theme (red or blue) to Window Maker.
+"""Apply an AIMS-OS appearance to Window Maker.
 
-Usage:
-  aims-theme red|blue            apply to the current user and reload the desktop
-  aims-theme red|blue --target D write config under D (used at image build time)
-Colours come from /etc/aims-os/<theme>.toml.
+  aims-theme dark|light            set appearance (red = dark, blue = light)
+  aims-theme --wallpaper default   reset to the default wallpaper for this appearance
+  aims-theme [mode] --target DIR   write config under DIR (image build time)
+
+Dark uses the red accent, light uses the blue accent.
+Colours come from /etc/aims-os/<mode>.toml. State is kept in ~/.config/aims-os/appearance.
 """
 import os, signal, subprocess, sys, tomllib
 from pathlib import Path
 
+ALIAS = {"red": "dark", "blue": "light", "dark": "dark", "light": "light"}
+SHARE = "/usr/share/aims-os"
+DEFAULT_WALL = {"dark": f"{SHARE}/wallpapers/dark/05 Broadcast Tower.jpg",
+                "light": f"{SHARE}/wallpapers/light/05 Broadcast Tower.jpg"}
+RING = {"dark": f"{SHARE}/wallpaper/ring-dark.png", "light": f"{SHARE}/wallpaper/ring-light.png"}
+
+def system_default():
+    try:
+        return ALIAS.get(tomllib.loads(Path("/etc/aims-os/system.toml").read_text()).get("mode", "dark"), "dark")
+    except Exception:
+        return "dark"
+
 def main():
     args = sys.argv[1:]
-    if not args or args[0] not in ("red", "blue"):
+    if "-h" in args or "--help" in args:
         sys.exit(__doc__)
-    theme = args[0]
-    target = Path(os.path.expanduser("~"))
-    reload = True
+    home = Path(os.path.expanduser("~"))
+    target = home; reload = True
     if "--target" in args:
-        target = Path(args[args.index("--target") + 1]); reload = False
-    c = tomllib.loads(Path(f"/etc/aims-os/{theme}.toml").read_text())["colors"]
-    wall = f"/usr/share/aims-os/wallpaper/{theme}.png"
+        i = args.index("--target"); target = Path(args[i + 1]); reload = False
+        del args[i:i + 2]
+    keep_wall = False
+    if "--wallpaper" in args:
+        i = args.index("--wallpaper"); del args[i:i + 2]
+    else:
+        keep_wall = True
+    state = target / ".config/aims-os/appearance"
+    mode = None
+    for a in args:
+        if a in ALIAS: mode = ALIAS[a]
+    if mode is None:
+        mode = ALIAS.get(state.read_text().strip(), None) if state.exists() else None
+    if mode is None:
+        mode = system_default()
+    c = tomllib.loads(Path(f"/etc/aims-os/{mode}.toml").read_text())["colors"]
+    light = mode == "light"
     font = "DejaVu Sans"
+    wall = DEFAULT_WALL[mode]
+    if not Path(wall).exists():
+        wall = RING[mode]
+    # keep a user-chosen wallpaper only when the appearance did not change
+    prev = state.read_text().strip() if state.exists() else None
+    if keep_wall and prev == mode and (target / "GNUstep/Defaults/WindowMaker").exists() and reload:
+        old = (target / "GNUstep/Defaults/WindowMaker").read_text()
+        for line in old.splitlines():
+            if "WorkspaceBack" in line and "pixmap" in line:
+                wall_line = line.strip(); break
+        else:
+            wall_line = None
+    else:
+        wall_line = None
+    if wall_line is None:
+        wall_line = f'WorkspaceBack = (mpixmap, "{wall}", "{c["bg"]}");'
+    menu_back = "#d8dde6" if light else "#2f2f32"
+    menu_text = "#111827" if light else c["text"]
+    menu_dis = "#8a94a6" if light else "#6a6a70"
+    icon_back = "#c9d1de" if light else "#3a3a3e"
+    resize = "#c0c8d6" if light else "#2f2f32"
+    title_txt = "#ffffff"
     defaults = f'''{{
-  WorkspaceBack = (mpixmap, "{wall}", "{c['bg']}");
+  {wall_line}
   FTitleBack = (solid, "#000000");
-  UTitleBack = (solid, "#0c0c0d");
+  UTitleBack = (solid, "#1a1a1d");
   PTitleBack = (solid, "{c['winsel']}");
-  FTitleColor = "{c['hi']}";
-  UTitleColor = "{c['dim']}";
-  PTitleColor = "{c['hi']}";
+  FTitleColor = "{title_txt}";
+  UTitleColor = "#a4a4aa";
+  PTitleColor = "{title_txt}";
   MenuTitleBack = (solid, "#000000");
-  MenuTitleColor = "{c['hi']}";
-  MenuTextBack = (solid, "#2f2f32");
-  MenuTextColor = "{c['text']}";
-  MenuDisabledColor = "#6a6a70";
+  MenuTitleColor = "{title_txt}";
+  MenuTextBack = (solid, "{menu_back}");
+  MenuTextColor = "{menu_text}";
+  MenuDisabledColor = "{menu_dis}";
   HighlightColor = "{c['base']}";
   HighlightTextColor = "#ffffff";
-  IconBack = (solid, "#3a3a3e");
+  IconBack = (solid, "{icon_back}");
   IconTitleBack = "#000000";
-  IconTitleColor = "{c['text']}";
+  IconTitleColor = "#e8e8ea";
   ClipTitleColor = "{c['bright']}";
-  CClipTitleColor = "{c['hi']}";
-  ResizebarBack = (solid, "#2f2f32");
+  CClipTitleColor = "{c['hi'] if not light else '#000000'}";
+  ResizebarBack = (solid, "{resize}");
   WindowTitleFont = "{font}:pixelsize=12";
   MenuTitleFont = "{font}:pixelsize=12:bold";
   MenuTextFont = "{font}:pixelsize=12";
@@ -52,13 +101,16 @@ def main():
 '''
     d = target / "GNUstep/Defaults"; d.mkdir(parents=True, exist_ok=True)
     (d / "WindowMaker").write_text(defaults)
-    (target / ".aims-theme").write_text(theme + "\n")
-    # login screen background follows the theme when we can write the system file
+    state.parent.mkdir(parents=True, exist_ok=True)
+    state.write_text(mode + "\n")
     gc = Path("/etc/lightdm/lightdm-gtk-greeter.conf")
-    if target == Path(os.path.expanduser("~")) and gc.exists() and os.access(gc, os.W_OK):
-        gc.write_text(gc.read_text().replace("/red.png", f"/{theme}.png").replace("/blue.png", f"/{theme}.png"))
+    if reload and gc.exists() and os.access(gc, os.W_OK):
+        t = gc.read_text()
+        import re
+        t = re.sub(r"(?m)^background=.*$", f"background={RING[mode]}", t)
+        t = re.sub(r"(?m)^theme-name=.*$", "theme-name=" + ("Adwaita" if light else "Adwaita-dark"), t)
+        gc.write_text(t)
     if reload:
-        # ask the running Window Maker to re-read its defaults
         r = subprocess.run(["pidof", "wmaker"], capture_output=True, text=True)
         for pid in r.stdout.split():
             os.kill(int(pid), signal.SIGUSR2)

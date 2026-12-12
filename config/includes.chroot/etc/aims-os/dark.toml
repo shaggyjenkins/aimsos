@@ -1,0 +1,16 @@
+# AIMS-OS appearance: Dark (red accent)
+accent_name = "red"
+[colors]
+bg = "#0a0a0b"
+panel = "#1b1b1e"
+panel2 = "#141416"
+line = "#2e2e32"
+text = "#d9d9db"
+dim = "#a4a4aa"
+hi = "#f4f4f5"
+base = "#d91f26"
+bright = "#ff4a3d"
+pale = "#ff9a90"
+deep = "#8f1a1a"
+winsel = "#7a1414"
+iconbg = "#4a1414"

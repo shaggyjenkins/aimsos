@@ -5,7 +5,7 @@ A Debian-based desktop for webcasters and radio stations.
 - **Desktop layer**: minimalist NeXT-style desktop that runs ordinary Debian apps.
 - **Tile layer**: Metro-style tiles as desktop widgets, each a module that can be turned off and on.
 - **Wall**: an info-wall screensaver that loops through each tile's detail slide.
-- **Theme**: red or blue, a system setting, with the rotating AIMS ring.
+- **Appearance**: dark (red) or light (blue), a system setting, with the rotating AIMS ring.
 - Built on Debian 13. Design: see `docs/`.
 
 Status: early. The first deliverable is a **live ISO** (no installer yet).
@@ -14,12 +14,12 @@ Status: early. The first deliverable is a **live ISO** (no installer yet).
 
 On a Debian 13 machine or VM, as root:
 
-    apt install live-build debootstrap xorriso squashfs-tools
-    sudo ./build.sh red        # or: blue
+    apt install live-build debootstrap xorriso squashfs-tools imagemagick curl
+    sudo ./build.sh dark       # or: light  (dark = red accent, light = blue accent)
 
 The ISO lands in `build/out/` with a SHA-256 file. Test it in QEMU or VirtualBox before writing it to USB.
 
-    qemu-system-x86_64 -m 4096 -enable-kvm -cdrom build/out/aims-os-live-red-*.iso
+    qemu-system-x86_64 -m 4096 -enable-kvm -cdrom build/out/aims-os-live-dark-*.iso
 
 The build has not been run yet. Expect the first run to turn up package-name or config fixes.
 

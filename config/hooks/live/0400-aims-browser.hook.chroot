@@ -1,7 +1,18 @@
 #!/bin/sh
 set -e
-# Chromium is the default browser in AIMS-OS.
-if [ -x /usr/bin/chromium ]; then
-  update-alternatives --set x-www-browser /usr/bin/chromium || true
-  update-alternatives --set gnome-www-browser /usr/bin/chromium || true
+# Default browser: Google Chrome if installed, else Chromium.
+B=""
+if [ -x /usr/bin/google-chrome-stable ]; then B=/usr/bin/google-chrome-stable; D=google-chrome.desktop
+elif [ -x /usr/bin/chromium ]; then B=/usr/bin/chromium; D=chromium.desktop; fi
+if [ -n "$B" ]; then
+  update-alternatives --set x-www-browser "$B" || update-alternatives --install /usr/bin/x-www-browser x-www-browser "$B" 200
+  update-alternatives --set gnome-www-browser "$B" || update-alternatives --install /usr/bin/gnome-www-browser gnome-www-browser "$B" 200
+  mkdir -p /etc/skel/.config
+  cat > /etc/skel/.config/mimeapps.list <<EOM
+[Default Applications]
+x-scheme-handler/http=$D
+x-scheme-handler/https=$D
+text/html=$D
+application/xhtml+xml=$D
+EOM
 fi
