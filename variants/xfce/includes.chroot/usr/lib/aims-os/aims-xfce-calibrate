@@ -8,6 +8,11 @@ codes, measure where the panel window really lands, and settle on the first matc
 
 Result is logged to ~/.cache/aims-os/panel-calibration.log. If it ever fails,
 send that file: the next build bakes in the right numbers.
+
+Confirmed on an iMac (2560x1440, xfce4-panel 4.20): p=6 is top-left and p=2 is
+top-right, matching xfce4-panel's SnapPosition enum (NE=2, NW=6).
+
+Runs once per user (marker file). To run again by hand: aims-xfce-calibrate --force
 """
 import os, re, subprocess, sys, time
 from pathlib import Path
@@ -24,7 +29,9 @@ DOCK_CANDIDATES = [2, 3, 7, 1, 8, 9, 4, 5, 6, 10, 11, 12, 13, 14]
 def log(msg):
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with LOG.open("a") as f:
-        f.write(time.strftime("%H:%M:%S ") + msg + "\n")
+        f.write(time.strftime("%Y-%m-%d %H:%M:%S ") + msg + "\n")
+    if sys.stdout.isatty():
+        print(msg)
 
 
 def sh(*cmd, timeout=15):
@@ -114,7 +121,11 @@ def calibrate(n, name, check, candidates, sw):
 
 
 def main():
-    if MARK.exists() or not os.environ.get("DISPLAY"):
+    if not os.environ.get("DISPLAY"):
+        print("no DISPLAY: run this inside the Xfce session", file=sys.stderr)
+        return
+    if MARK.exists() and "--force" not in sys.argv[1:]:
+        log(f"already calibrated ({MARK}); skipping. Use --force to run again.")
         return
     log("calibration start")
     if not wait_for_panel():
