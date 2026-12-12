@@ -163,6 +163,17 @@ def wallpaper_unset():
     return not outputs()
 
 
+def restart_xfdesktop():
+    """xfdesktop reads the wallpaper only at startup (--reload does not re-read it; confirmed on the iMac).
+    If it is already running, restart it. If it is not running yet, it will read our setting when it starts."""
+    import time
+    if subprocess.run(["pgrep", "-x", "xfdesktop"], capture_output=True).returncode != 0:
+        return
+    run("xfdesktop", "--quit")
+    time.sleep(1)
+    subprocess.Popen(["xfdesktop"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+
+
 def set_wallpaper(path):
     names = outputs() or ["0"]
     for o in names + (["0"] if "0" not in names else []):
@@ -173,7 +184,7 @@ def set_wallpaper(path):
         for key in ("last-image", "last-single-image"):
             run("xfconf-query", "-c", "xfce4-desktop", "-p", f"/backdrop/screen0/monitor{o}/{key}", "-n", "-t", "string", "-s", path)
     run("xfconf-query", "-c", "xfce4-desktop", "-p", "/backdrop/single-workspace-mode", "-n", "-t", "bool", "-s", "true")
-    run("xfdesktop", "--reload")
+    restart_xfdesktop()
 
 
 def apply(ctx):
