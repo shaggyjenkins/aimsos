@@ -1,5 +1,5 @@
 "AIMS-OS" MENU
-	"Web"          EXEC firefox-esr
+	"Web"          EXEC chromium
 	"Files"        EXEC pcmanfm
 	"Terminal"     EXEC xterm -fa 'DejaVu Sans Mono' -fs 11 -bg black -fg '#d9d9db'
 	"Settings" MENU

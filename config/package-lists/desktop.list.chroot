@@ -10,7 +10,7 @@ xterm
 feh
 fonts-ibm-plex
 # Debian apps for the desktop layer
-firefox-esr
+chromium
 pcmanfm
 fonts-dejavu-core
 fonts-dejavu-extra
