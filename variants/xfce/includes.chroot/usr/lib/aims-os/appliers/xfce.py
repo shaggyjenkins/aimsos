@@ -200,8 +200,13 @@ def apply(ctx):
     run("xfconf-query", "-c", "xfwm4", "-p", "/general/theme", "-n", "-t", "string", "-s", "AIMS-Light" if light else "AIMS-Dark")
     run("xfconf-query", "-c", "xfce4-panel", "-p", "/plugins/plugin-1/button-icon", "-n", "-t", "string", "-s", mark)
     run("gsettings", "set", "org.gnome.desktop.interface", "color-scheme", "'prefer-light'" if light else "'prefer-dark'")
-    if ctx["reset_wall"] or wallpaper_unset():
+    # First login always sets the AIMS wallpaper: Xfce's own default counts as "set", so
+    # wallpaper_unset() alone leaves the stock mouse wallpaper in place.
+    wall_mark = Path.home() / ".config/aims-os/wallpaper-initialized"
+    if ctx["reset_wall"] or not wall_mark.exists() or wallpaper_unset():
         set_wallpaper(ctx["wall"])
+        wall_mark.parent.mkdir(parents=True, exist_ok=True)
+        wall_mark.write_text("1\n")
 
     gc = Path("/etc/lightdm/lightdm-gtk-greeter.conf")
     if gc.exists():
