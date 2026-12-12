@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Dev builds only: install Claude Code on this live system, clone the repo, start it.
+# Nothing here persists across reboots; the repo does. Commit and push before you shut down.
+set -euo pipefail
+PREFIX="$HOME/.npm-global"
+REPO_URL="https://github.com/shaggyjenkins/aimsos.git"
+REPO_DIR="$HOME/aimsos"
+
+getent hosts registry.npmjs.org >/dev/null || { echo "No network. Connect Wi-Fi or Ethernet first." >&2; exit 1; }
+
+mkdir -p "$PREFIX"
+npm config set prefix "$PREFIX"
+export PATH="$PREFIX/bin:$PATH"
+
+if ! command -v claude >/dev/null; then
+  echo "Installing Claude Code..."
+  npm install -g @anthropic-ai/claude-code
+fi
+
+if [ ! -d "$REPO_DIR/.git" ]; then
+  git clone --branch skeleton "$REPO_URL" "$REPO_DIR"
+fi
+git config --global user.name  >/dev/null 2>&1 || git config --global user.name  "AIMS-OS live"
+git config --global user.email >/dev/null 2>&1 || git config --global user.email "aims-os@localhost"
+
+cd "$REPO_DIR"
+echo
+echo "Claude Code starts next. Sign in when it asks (it opens a browser)."
+echo "Tell it what to look at; the repo is $REPO_DIR (branch skeleton)."
+exec claude

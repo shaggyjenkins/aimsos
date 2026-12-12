@@ -1,0 +1,6 @@
+# Dev builds only (build.sh <mode> <variant> dev). Lets Claude Code be installed on the running system.
+nodejs
+npm
+git
+curl
+ca-certificates
